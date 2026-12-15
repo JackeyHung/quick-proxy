@@ -78,6 +78,7 @@ quick-proxy/
 
 ---
 
-## License
+## Privacy & License
 
-[MIT](LICENSE)
+- Privacy Policy / 隐私政策：[PRIVACY.md](PRIVACY.md)
+- License：[MIT](LICENSE)
