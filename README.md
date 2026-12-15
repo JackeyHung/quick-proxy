@@ -38,7 +38,7 @@ No build step required / 无需编译：
 
 1. Download or clone this repository / 下载或克隆本仓库：
    ```bash
-   git clone https://github.com/Jackeyhan-JH/quick-proxy.git
+   git clone https://github.com/JackeyHung/quick-proxy.git
    ```
 2. Open `chrome://extensions/` (or `edge://extensions/`).
 3. Enable **Developer mode** (开启右上角「开发者模式」).
