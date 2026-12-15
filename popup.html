@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuickProxy</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <img src="icons/icon32.png" alt="QuickProxy" class="logo">
+        <div>
+          <h1>QuickProxy</h1>
+          <p class="subtitle">仅切换当前浏览器 IP · 不改系统网络</p>
+        </div>
+      </div>
+      <span id="status-pill" class="pill pill-off">
+        <span class="dot"></span>
+        <span id="status-text">未开启</span>
+      </span>
+    </header>
+
+    <form id="proxy-form" class="input-card" autocomplete="off">
+      <label for="proxy-input" class="field-label">代理地址</label>
+      <div class="input-row">
+        <input
+          id="proxy-input"
+          type="text"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="IP:端口:用户名:密码"
+          aria-label="代理地址"
+        >
+        <button id="apply-btn" type="submit" class="btn btn-primary">切换</button>
+      </div>
+      <p class="hint">支持 <code>IP:端口:用户名:密码</code>、<code>IP:端口</code>、<code>http://user:pass@ip:port</code></p>
+      <p id="form-error" class="error-msg" role="alert" hidden></p>
+    </form>
+
+    <section class="ip-card" aria-live="polite">
+      <div class="ip-card-top">
+        <span class="ip-label">当前浏览器出口</span>
+        <div class="ip-actions">
+          <button id="refresh-ip-btn" type="button" class="icon-btn" title="重新检测出口 IP">↻ 检测</button>
+          <button id="disable-btn" type="button" class="btn btn-danger-ghost" hidden>断开恢复</button>
+        </div>
+      </div>
+      <div class="ip-main">
+        <span id="exit-ip" class="ip-value">点击检测或切换代理</span>
+        <span id="exit-latency" class="latency" hidden></span>
+      </div>
+      <div id="exit-meta" class="ip-meta" hidden></div>
+    </section>
+
+    <section class="history-section">
+      <div class="history-header">
+        <span class="section-title">代理列表（点击即切换）</span>
+        <button id="clear-history-btn" type="button" class="link-btn" hidden>清空</button>
+      </div>
+      <ul id="history-list" class="history-list"></ul>
+      <p id="history-empty" class="empty-state">暂无记录，粘贴一条代理切换后会自动保存在这里。</p>
+    </section>
+  </div>
+
+  <script src="proxy-parser.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
