@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
-  "name": "QuickProxy",
-  "version": "1.0.0",
+  "name": "JadeSwitch Proxy",
+  "version": "1.0.1",
   "description": "One-line browser proxy switcher. Paste host:port:user:pass to switch your browser IP instantly without changing system network.",
   "permissions": [
     "proxy",
@@ -17,7 +17,7 @@
     "service_worker": "background.js"
   },
   "action": {
-    "default_title": "QuickProxy",
+    "default_title": "JadeSwitch Proxy",
     "default_popup": "popup.html",
     "default_icon": {
       "16": "icons/icon16.png",

@@ -1,5 +1,5 @@
 /**
- * QuickProxy - MV3 Service Worker
+ * JadeSwitch Proxy - MV3 Service Worker
  * Manages browser-scoped proxy switching, silent proxy authentication,
  * history persistence, badge state, and exit IP verification.
  */
@@ -38,11 +38,11 @@ function updateBadge(proxy) {
     chrome.action.setBadgeText({ text: "ON" }).catch(() => {});
     chrome.action.setBadgeBackgroundColor({ color: "#10b981" }).catch(() => {});
     chrome.action
-      .setTitle({ title: `QuickProxy · 已开启 (${proxy.host}:${proxy.port})` })
+      .setTitle({ title: `JadeSwitch Proxy · 已开启 (${proxy.host}:${proxy.port})` })
       .catch(() => {});
   } else {
     chrome.action.setBadgeText({ text: "" }).catch(() => {});
-    chrome.action.setTitle({ title: "QuickProxy · 未开启（默认网络）" }).catch(() => {});
+    chrome.action.setTitle({ title: "JadeSwitch Proxy · 未开启（默认网络）" }).catch(() => {});
   }
 }
 
@@ -75,7 +75,7 @@ async function upsertHistory(proxy, locationMeta) {
     port: proxy.port,
     username: proxy.username || "",
     password: proxy.password || "",
-    raw: proxy.raw || globalThis.QuickProxyParser.formatRaw(proxy),
+    raw: proxy.raw || globalThis.ProxyLineParser.formatRaw(proxy),
     location: locationMeta || existing?.location || "",
     exitIp: existing?.exitIp || "",
     updatedAt: Date.now(),
@@ -115,9 +115,9 @@ async function updateHistoryMeta(proxyId, exitIp, location) {
 async function enableProxy(rawOrObj) {
   const proxy =
     typeof rawOrObj === "string"
-      ? globalThis.QuickProxyParser.parseProxyInput(rawOrObj)
-      : globalThis.QuickProxyParser.parseProxyInput(
-          rawOrObj.raw || globalThis.QuickProxyParser.formatRaw(rawOrObj)
+      ? globalThis.ProxyLineParser.parseProxyInput(rawOrObj)
+      : globalThis.ProxyLineParser.parseProxyInput(
+          rawOrObj.raw || globalThis.ProxyLineParser.formatRaw(rawOrObj)
         );
 
   cachedActiveProxy = proxy;
