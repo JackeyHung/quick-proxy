@@ -1,5 +1,5 @@
 /**
- * QuickProxy - Shared proxy string parser & helpers.
+ * JadeSwitch Proxy - Shared proxy string parser & helpers.
  * Supports:
  *   - host:port:user:pass
  *   - host:port
@@ -141,5 +141,5 @@
   if (typeof module !== "undefined" && module.exports) {
     module.exports = api;
   }
-  root.QuickProxyParser = api;
+  root.ProxyLineParser = api;
 })(typeof globalThis !== "undefined" ? globalThis : self);

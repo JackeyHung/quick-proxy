@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="icons/icon128.png" width="88" height="88" alt="QuickProxy Logo" />
+  <img src="icons/icon128.png" width="88" height="88" alt="JadeSwitch Proxy Logo" />
 </p>
 
-<h1 align="center">QuickProxy</h1>
+<h1 align="center">JadeSwitch Proxy</h1>
 
 <p align="center">
   极简、开源、零依赖的 Chrome / Edge 代理切换扩展（Manifest V3）<br/>
@@ -12,6 +12,8 @@
 打开插件，粘贴一行 `IP:端口:用户名:密码`，**立即切换当前浏览器的出口 IP**，不影响电脑系统网络和其他软件。
 
 Paste a single `host:port:username:password` line to switch **only this browser's IP** instantly — no OS proxy changes, no build tools, no login popups.
+
+> **Disclaimer**: JadeSwitch Proxy is an independent, open-source browser utility. It does not sell proxies and is not affiliated with or endorsed by any proxy service provider.
 
 ---
 

@@ -124,7 +124,7 @@
 
       li.addEventListener("click", async () => {
         if (state.busy) return;
-        input.value = item.raw || globalThis.QuickProxyParser.formatRaw(item);
+        input.value = item.raw || globalThis.ProxyLineParser.formatRaw(item);
         await activateProxy(item);
       });
 
@@ -198,7 +198,7 @@
     e.preventDefault();
     const raw = input.value.trim();
     try {
-      globalThis.QuickProxyParser.parseProxyInput(raw);
+      globalThis.ProxyLineParser.parseProxyInput(raw);
     } catch (err) {
       showError(err.message);
       input.focus();
