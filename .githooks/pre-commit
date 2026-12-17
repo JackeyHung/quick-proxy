@@ -1,0 +1,53 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$REPO_ROOT"
+
+echo "[1/4] Validating manifest.json & referenced extension files..."
+node -e '
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
+assert.equal(manifest.manifest_version, 3, "manifest_version must be 3");
+assert.ok(typeof manifest.name === "string" && manifest.name.trim().length > 0, "manifest.name required");
+assert.ok(typeof manifest.version === "string" && /^\d+\.\d+\.\d+$/.test(manifest.version), "manifest.version must be semver x.y.z");
+const requiredFiles = [
+  manifest.background && manifest.background.service_worker,
+  manifest.action && manifest.action.default_popup,
+  ...Object.values(manifest.icons || {}),
+  ...Object.values((manifest.action && manifest.action.default_icon) || {}),
+].filter(Boolean);
+for (const rel of new Set(requiredFiles)) {
+  assert.ok(fs.existsSync(rel), `Missing file referenced by manifest.json: ${rel}`);
+}
+console.log(`OK: ${manifest.name} v${manifest.version} (${requiredFiles.length} refs verified)`);
+'
+
+echo "[2/4] Checking JavaScript syntax..."
+node --check proxy-parser.js background.js popup.js
+
+echo "[3/4] Running proxy-parser unit tests..."
+node tests/test_proxy_parser.js
+
+echo "[4/4] Checking for stale brand references..."
+node -e '
+const fs = require("node:fs");
+const files = ["manifest.json", "README.md", "PRIVACY.md", "background.js", "popup.html", "popup.js", "proxy-parser.js"];
+const hits = [];
+for (const file of files) {
+  const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
+  lines.forEach((line, idx) => {
+    if (line.toLowerCase().includes("quickproxy")) {
+      hits.push(`${file}:${idx + 1}`);
+    }
+  });
+}
+if (hits.length > 0) {
+  console.error("Stale brand name found:", hits.join(", "));
+  process.exit(1);
+}
+console.log("OK: no stale brand references found.");
+'
+
+echo "All quick-proxy checks passed."
