@@ -1,0 +1,230 @@
+{
+  "extName": {
+    "message": "JadeSwitch Proxy"
+  },
+  "extDescription": {
+    "message": "Быстрый переключатель прокси в одну строку. Вставьте host:port:user:pass, чтобы сменить IP только в этом браузере без изменения системной сети."
+  },
+  "subtitle": {
+    "message": "IP только для браузера · ОС не затронута"
+  },
+  "statusOn": {
+    "message": "Прокси ВКЛ"
+  },
+  "statusOff": {
+    "message": "Напрямую"
+  },
+  "langAuto": {
+    "message": "Авто"
+  },
+  "langSelectorTitle": {
+    "message": "Язык интерфейса"
+  },
+  "fieldProxyLabel": {
+    "message": "Адрес прокси"
+  },
+  "proxyPlaceholder": {
+    "message": "host:port:user:pass"
+  },
+  "proxyInputAria": {
+    "message": "Адрес прокси"
+  },
+  "btnSwitch": {
+    "message": "Сменить"
+  },
+  "btnBulk": {
+    "message": "Список"
+  },
+  "btnBypass": {
+    "message": "Обход"
+  },
+  "toggleMaskShow": {
+    "message": "Показать пароль"
+  },
+  "toggleMaskHide": {
+    "message": "Скрыть пароль"
+  },
+  "formatHint": {
+    "message": "Форматы: host:port:user:pass, host:port, user:pass@host:port, http/https/socks5"
+  },
+  "bulkTitle": {
+    "message": "Массовый импорт"
+  },
+  "bulkPlaceholder": {
+    "message": "Вставьте по одному прокси в строке:\nhost:port:user:pass\nhost:port"
+  },
+  "btnImport": {
+    "message": "Импорт"
+  },
+  "btnCancel": {
+    "message": "Отмена"
+  },
+  "bulkResultSummary": {
+    "message": "Добавлено {added}, обновлено {updated}, пропущено {skipped}"
+  },
+  "bulkEmptyError": {
+    "message": "Вставьте хотя бы одну строку с прокси"
+  },
+  "bypassTitle": {
+    "message": "Список обхода"
+  },
+  "bypassHint": {
+    "message": "Хосты и шаблоны в обход прокси (по одному в строке):"
+  },
+  "btnSave": {
+    "message": "Сохранить"
+  },
+  "btnReset": {
+    "message": "Сброс"
+  },
+  "bypassSaved": {
+    "message": "Список обхода сохранён"
+  },
+  "exitIpLabel": {
+    "message": "Выходной IP браузера"
+  },
+  "btnNext": {
+    "message": "След."
+  },
+  "btnNextTitle": {
+    "message": "Переключиться на следующий сохранённый прокси"
+  },
+  "btnCheck": {
+    "message": "Проверить"
+  },
+  "btnCheckTitle": {
+    "message": "Повторно проверить выходной IP"
+  },
+  "btnDisconnect": {
+    "message": "Отключить"
+  },
+  "exitIpIdle": {
+    "message": "Нажмите «Проверить» или смените прокси"
+  },
+  "exitIpChecking": {
+    "message": "Проверка выходного IP..."
+  },
+  "exitIpConnected": {
+    "message": "Подключено"
+  },
+  "exitIpUnreachable": {
+    "message": "Недоступен"
+  },
+  "exitIpCheckFailed": {
+    "message": "Ошибка проверки"
+  },
+  "exitIpCheckHint": {
+    "message": "Проверьте адрес прокси и сеть"
+  },
+  "clickToCopyIp": {
+    "message": "Нажмите, чтобы скопировать IP"
+  },
+  "copied": {
+    "message": "Скопировано!"
+  },
+  "savedListTitle": {
+    "message": "Сохранённые прокси ({count})"
+  },
+  "searchPlaceholder": {
+    "message": "Фильтр по метке, хосту, логину или региону..."
+  },
+  "btnExport": {
+    "message": "Экспорт"
+  },
+  "btnExportTitle": {
+    "message": "Копировать список прокси в буфер обмена"
+  },
+  "btnClear": {
+    "message": "Очистить"
+  },
+  "emptyHistory": {
+    "message": "Пока нет сохранённых прокси. Переключите или импортируйте прокси списком, чтобы сохранить их здесь."
+  },
+  "emptySearch": {
+    "message": "Нет подходящих прокси"
+  },
+  "itemSwitchTitle": {
+    "message": "Нажмите, чтобы переключиться на этот прокси"
+  },
+  "itemPinTitle": {
+    "message": "Закрепить сверху"
+  },
+  "itemUnpinTitle": {
+    "message": "Открепить"
+  },
+  "itemEditLabelTitle": {
+    "message": "Изменить метку"
+  },
+  "itemLabelPlaceholder": {
+    "message": "Метка (напр., US-Ads)"
+  },
+  "itemDeleteTitle": {
+    "message": "Удалить из списка"
+  },
+  "footerLocalOnly": {
+    "message": "Локально · Без слежки"
+  },
+  "footerGithub": {
+    "message": "GitHub"
+  },
+  "footerFeedback": {
+    "message": "Отзыв"
+  },
+  "badgeTitleOn": {
+    "message": "JadeSwitch Proxy · ВКЛ ({host}:{port})"
+  },
+  "badgeTitleOff": {
+    "message": "JadeSwitch Proxy · ВЫКЛ (Напрямую)"
+  },
+  "errTimeout": {
+    "message": "Превышено время ожидания. Проверьте доступность прокси."
+  },
+  "errCheckFailed": {
+    "message": "Ошибка проверки: {reason}"
+  },
+  "errNetworkUnreachable": {
+    "message": "Сеть недоступна"
+  },
+  "errAuthFailed": {
+    "message": "Ошибка авторизации: неверный логин или пароль прокси (407)"
+  },
+  "errUnknownCommand": {
+    "message": "Неизвестная команда"
+  },
+  "errOperationFailed": {
+    "message": "Операция не выполнена"
+  },
+  "errSwitchFailed": {
+    "message": "Не удалось переключить прокси"
+  },
+  "errEmptyInput": {
+    "message": "Введите адрес прокси, напр. 203.0.113.10:8080:user:pass"
+  },
+  "errInvalidPortFormat": {
+    "message": "Порт должен быть числом от 1 до 65535"
+  },
+  "errPortOutOfRange": {
+    "message": "Порт вне допустимого диапазона (1–65535)"
+  },
+  "errInvalidHost": {
+    "message": "Неверный формат хоста прокси"
+  },
+  "errInvalidUrl": {
+    "message": "Неверный формат URL прокси"
+  },
+  "errUnsupportedScheme": {
+    "message": "Неподдерживаемый протокол «{scheme}». Используйте http, https или socks5."
+  },
+  "errMissingPort": {
+    "message": "Отсутствует номер порта (ожидается user:pass@host:port)"
+  },
+  "errUnrecognizedFormat": {
+    "message": "Нераспознанный формат. Используйте host:port:user:pass или host:port."
+  },
+  "errSocks5AuthUnsupported": {
+    "message": "Chrome не поддерживает встроенную авторизацию по логину и паролю для SOCKS5-прокси. Используйте HTTP/HTTPS."
+  },
+  "errNoProxiesToRotate": {
+    "message": "Добавьте хотя бы один прокси для переключения"
+  }
+}

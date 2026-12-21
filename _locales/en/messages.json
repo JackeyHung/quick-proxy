@@ -1,0 +1,230 @@
+{
+  "extName": {
+    "message": "JadeSwitch Proxy"
+  },
+  "extDescription": {
+    "message": "One-line browser proxy switcher. Paste host:port:user:pass to switch only this browser's IP without changing system network."
+  },
+  "subtitle": {
+    "message": "Browser-only IP switch · OS untouched"
+  },
+  "statusOn": {
+    "message": "Proxy ON"
+  },
+  "statusOff": {
+    "message": "Direct"
+  },
+  "langAuto": {
+    "message": "Auto"
+  },
+  "langSelectorTitle": {
+    "message": "Interface language"
+  },
+  "fieldProxyLabel": {
+    "message": "Proxy Address"
+  },
+  "proxyPlaceholder": {
+    "message": "host:port:user:pass"
+  },
+  "proxyInputAria": {
+    "message": "Proxy address"
+  },
+  "btnSwitch": {
+    "message": "Switch"
+  },
+  "btnBulk": {
+    "message": "Bulk"
+  },
+  "btnBypass": {
+    "message": "Bypass"
+  },
+  "toggleMaskShow": {
+    "message": "Show password"
+  },
+  "toggleMaskHide": {
+    "message": "Hide password"
+  },
+  "formatHint": {
+    "message": "Supports host:port:user:pass, host:port, user:pass@host:port, http/https/socks5"
+  },
+  "bulkTitle": {
+    "message": "Bulk Import"
+  },
+  "bulkPlaceholder": {
+    "message": "Paste one proxy per line:\nhost:port:user:pass\nhost:port"
+  },
+  "btnImport": {
+    "message": "Import"
+  },
+  "btnCancel": {
+    "message": "Cancel"
+  },
+  "bulkResultSummary": {
+    "message": "Added {added}, updated {updated}, skipped {skipped}"
+  },
+  "bulkEmptyError": {
+    "message": "Paste at least one proxy line"
+  },
+  "bypassTitle": {
+    "message": "Bypass List"
+  },
+  "bypassHint": {
+    "message": "Hosts or patterns that skip the proxy (one per line):"
+  },
+  "btnSave": {
+    "message": "Save"
+  },
+  "btnReset": {
+    "message": "Reset"
+  },
+  "bypassSaved": {
+    "message": "Bypass list saved"
+  },
+  "exitIpLabel": {
+    "message": "Browser Exit IP"
+  },
+  "btnNext": {
+    "message": "Next"
+  },
+  "btnNextTitle": {
+    "message": "Switch to next saved proxy"
+  },
+  "btnCheck": {
+    "message": "Check"
+  },
+  "btnCheckTitle": {
+    "message": "Re-check exit IP"
+  },
+  "btnDisconnect": {
+    "message": "Disconnect"
+  },
+  "exitIpIdle": {
+    "message": "Click Check or switch a proxy"
+  },
+  "exitIpChecking": {
+    "message": "Checking exit IP..."
+  },
+  "exitIpConnected": {
+    "message": "Connected"
+  },
+  "exitIpUnreachable": {
+    "message": "Unreachable"
+  },
+  "exitIpCheckFailed": {
+    "message": "Check failed"
+  },
+  "exitIpCheckHint": {
+    "message": "Check proxy address and network"
+  },
+  "clickToCopyIp": {
+    "message": "Click to copy IP"
+  },
+  "copied": {
+    "message": "Copied!"
+  },
+  "savedListTitle": {
+    "message": "Saved Proxies ({count})"
+  },
+  "searchPlaceholder": {
+    "message": "Filter by label, host, user, or region..."
+  },
+  "btnExport": {
+    "message": "Export"
+  },
+  "btnExportTitle": {
+    "message": "Copy proxy list to clipboard"
+  },
+  "btnClear": {
+    "message": "Clear"
+  },
+  "emptyHistory": {
+    "message": "No saved proxies yet. Switch or bulk-import proxies to save them here."
+  },
+  "emptySearch": {
+    "message": "No matching proxies"
+  },
+  "itemSwitchTitle": {
+    "message": "Click to switch to this proxy"
+  },
+  "itemPinTitle": {
+    "message": "Pin to top"
+  },
+  "itemUnpinTitle": {
+    "message": "Unpin"
+  },
+  "itemEditLabelTitle": {
+    "message": "Edit label"
+  },
+  "itemLabelPlaceholder": {
+    "message": "Add label (e.g. US-Ads)"
+  },
+  "itemDeleteTitle": {
+    "message": "Remove from list"
+  },
+  "footerLocalOnly": {
+    "message": "Local-only · No tracking"
+  },
+  "footerGithub": {
+    "message": "GitHub"
+  },
+  "footerFeedback": {
+    "message": "Feedback"
+  },
+  "badgeTitleOn": {
+    "message": "JadeSwitch Proxy · ON ({host}:{port})"
+  },
+  "badgeTitleOff": {
+    "message": "JadeSwitch Proxy · OFF (Direct)"
+  },
+  "errTimeout": {
+    "message": "Connection timed out. Please verify the proxy is reachable."
+  },
+  "errCheckFailed": {
+    "message": "Check failed: {reason}"
+  },
+  "errNetworkUnreachable": {
+    "message": "Network unreachable"
+  },
+  "errAuthFailed": {
+    "message": "Proxy username or password authentication failed (407)"
+  },
+  "errUnknownCommand": {
+    "message": "Unknown command"
+  },
+  "errOperationFailed": {
+    "message": "Operation failed"
+  },
+  "errSwitchFailed": {
+    "message": "Failed to switch proxy"
+  },
+  "errEmptyInput": {
+    "message": "Enter a proxy address, e.g. 203.0.113.10:8080:user:pass"
+  },
+  "errInvalidPortFormat": {
+    "message": "Port must be a number between 1 and 65535"
+  },
+  "errPortOutOfRange": {
+    "message": "Port is out of range (1–65535)"
+  },
+  "errInvalidHost": {
+    "message": "Invalid proxy host format"
+  },
+  "errInvalidUrl": {
+    "message": "Invalid proxy URL format"
+  },
+  "errUnsupportedScheme": {
+    "message": "Unsupported protocol \"{scheme}\". Use http, https, or socks5."
+  },
+  "errMissingPort": {
+    "message": "Missing port number (expected user:pass@host:port)"
+  },
+  "errUnrecognizedFormat": {
+    "message": "Unrecognized format. Use host:port:user:pass or host:port."
+  },
+  "errSocks5AuthUnsupported": {
+    "message": "Chrome does not natively support username/password auth for SOCKS5 proxies. Please use HTTP/HTTPS."
+  },
+  "errNoProxiesToRotate": {
+    "message": "Add at least one proxy to rotate"
+  }
+}

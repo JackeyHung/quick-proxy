@@ -1,0 +1,230 @@
+{
+  "extName": {
+    "message": "JadeSwitch Proxy"
+  },
+  "extDescription": {
+    "message": "單行瀏覽器代理切換器。貼上 host:port:user:pass 即可僅切換目前瀏覽器 IP，不更動系統網路。"
+  },
+  "subtitle": {
+    "message": "僅切換瀏覽器 IP · 不更動系統網路"
+  },
+  "statusOn": {
+    "message": "代理已開啟"
+  },
+  "statusOff": {
+    "message": "直連"
+  },
+  "langAuto": {
+    "message": "自動"
+  },
+  "langSelectorTitle": {
+    "message": "介面語言"
+  },
+  "fieldProxyLabel": {
+    "message": "代理位址"
+  },
+  "proxyPlaceholder": {
+    "message": "host:port:user:pass"
+  },
+  "proxyInputAria": {
+    "message": "代理位址"
+  },
+  "btnSwitch": {
+    "message": "切換"
+  },
+  "btnBulk": {
+    "message": "批次"
+  },
+  "btnBypass": {
+    "message": "略過"
+  },
+  "toggleMaskShow": {
+    "message": "顯示密碼"
+  },
+  "toggleMaskHide": {
+    "message": "隱藏密碼"
+  },
+  "formatHint": {
+    "message": "支援 host:port:user:pass、host:port、user:pass@host:port 及 http/https/socks5"
+  },
+  "bulkTitle": {
+    "message": "批次匯入"
+  },
+  "bulkPlaceholder": {
+    "message": "每行貼上一筆代理：\nhost:port:user:pass\nhost:port"
+  },
+  "btnImport": {
+    "message": "匯入"
+  },
+  "btnCancel": {
+    "message": "取消"
+  },
+  "bulkResultSummary": {
+    "message": "新增 {added} 筆，更新 {updated} 筆，略過 {skipped} 筆"
+  },
+  "bulkEmptyError": {
+    "message": "請至少貼上一行代理"
+  },
+  "bypassTitle": {
+    "message": "略過清單"
+  },
+  "bypassHint": {
+    "message": "不使用代理的主機或規則（每行一筆）："
+  },
+  "btnSave": {
+    "message": "儲存"
+  },
+  "btnReset": {
+    "message": "重設"
+  },
+  "bypassSaved": {
+    "message": "略過清單已儲存"
+  },
+  "exitIpLabel": {
+    "message": "瀏覽器出口 IP"
+  },
+  "btnNext": {
+    "message": "下一個"
+  },
+  "btnNextTitle": {
+    "message": "切換至下一個已儲存的代理"
+  },
+  "btnCheck": {
+    "message": "檢測"
+  },
+  "btnCheckTitle": {
+    "message": "重新檢測出口 IP"
+  },
+  "btnDisconnect": {
+    "message": "中斷"
+  },
+  "exitIpIdle": {
+    "message": "點擊檢測或切換代理"
+  },
+  "exitIpChecking": {
+    "message": "正在檢測出口 IP..."
+  },
+  "exitIpConnected": {
+    "message": "已連線"
+  },
+  "exitIpUnreachable": {
+    "message": "無法連線"
+  },
+  "exitIpCheckFailed": {
+    "message": "檢測失敗"
+  },
+  "exitIpCheckHint": {
+    "message": "請檢查代理位址與網路連線"
+  },
+  "clickToCopyIp": {
+    "message": "點擊複製 IP"
+  },
+  "copied": {
+    "message": "已複製！"
+  },
+  "savedListTitle": {
+    "message": "已儲存代理 ({count})"
+  },
+  "searchPlaceholder": {
+    "message": "依標籤、主機、使用者或地區篩選..."
+  },
+  "btnExport": {
+    "message": "匯出"
+  },
+  "btnExportTitle": {
+    "message": "複製代理清單到剪貼簿"
+  },
+  "btnClear": {
+    "message": "清空"
+  },
+  "emptyHistory": {
+    "message": "尚無已儲存的代理。切換或批次匯入代理後將顯示於此。"
+  },
+  "emptySearch": {
+    "message": "沒有符合的代理"
+  },
+  "itemSwitchTitle": {
+    "message": "點擊切換至此代理"
+  },
+  "itemPinTitle": {
+    "message": "釘選至頂端"
+  },
+  "itemUnpinTitle": {
+    "message": "取消釘選"
+  },
+  "itemEditLabelTitle": {
+    "message": "編輯標籤"
+  },
+  "itemLabelPlaceholder": {
+    "message": "新增標籤（如 US-Ads）"
+  },
+  "itemDeleteTitle": {
+    "message": "從清單中移除"
+  },
+  "footerLocalOnly": {
+    "message": "僅本機運行 · 無追蹤"
+  },
+  "footerGithub": {
+    "message": "GitHub"
+  },
+  "footerFeedback": {
+    "message": "意見回饋"
+  },
+  "badgeTitleOn": {
+    "message": "JadeSwitch Proxy · 已開啟 ({host}:{port})"
+  },
+  "badgeTitleOff": {
+    "message": "JadeSwitch Proxy · 已關閉 (直連)"
+  },
+  "errTimeout": {
+    "message": "連線逾時，請確認代理是否可連線。"
+  },
+  "errCheckFailed": {
+    "message": "檢測失敗：{reason}"
+  },
+  "errNetworkUnreachable": {
+    "message": "網路無法連線"
+  },
+  "errAuthFailed": {
+    "message": "代理使用者名稱或密碼驗證失敗 (407)"
+  },
+  "errUnknownCommand": {
+    "message": "未知指令"
+  },
+  "errOperationFailed": {
+    "message": "操作失敗"
+  },
+  "errSwitchFailed": {
+    "message": "切換代理失敗"
+  },
+  "errEmptyInput": {
+    "message": "請輸入代理位址，例如 203.0.113.10:8080:user:pass"
+  },
+  "errInvalidPortFormat": {
+    "message": "連接埠必須為 1 到 65535 之間的數字"
+  },
+  "errPortOutOfRange": {
+    "message": "連接埠超出範圍 (1–65535)"
+  },
+  "errInvalidHost": {
+    "message": "無效的代理主機格式"
+  },
+  "errInvalidUrl": {
+    "message": "無效的代理 URL 格式"
+  },
+  "errUnsupportedScheme": {
+    "message": "不支援的通訊協定 \"{scheme}\"，請使用 http、https 或 socks5。"
+  },
+  "errMissingPort": {
+    "message": "缺少連接埠號（格式應為 user:pass@host:port）"
+  },
+  "errUnrecognizedFormat": {
+    "message": "無法辨識的格式，請使用 host:port:user:pass 或 host:port。"
+  },
+  "errSocks5AuthUnsupported": {
+    "message": "Chrome 原生不支援 SOCKS5 代理的使用者名稱/密碼驗證，請改用 HTTP/HTTPS。"
+  },
+  "errNoProxiesToRotate": {
+    "message": "請先新增至少一筆代理再進行輪替"
+  }
+}

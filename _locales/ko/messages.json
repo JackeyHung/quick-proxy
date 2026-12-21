@@ -1,0 +1,230 @@
+{
+  "extName": {
+    "message": "JadeSwitch Proxy"
+  },
+  "extDescription": {
+    "message": "한 줄 브라우저 프록시 전환기. host:port:user:pass를 붙여넣어 시스템 네트워크 변경 없이 이 브라우저의 IP만 전환하세요."
+  },
+  "subtitle": {
+    "message": "브라우저 전용 IP 전환 · OS 변경 없음"
+  },
+  "statusOn": {
+    "message": "프록시 켜짐"
+  },
+  "statusOff": {
+    "message": "직접 연결"
+  },
+  "langAuto": {
+    "message": "자동"
+  },
+  "langSelectorTitle": {
+    "message": "인터페이스 언어"
+  },
+  "fieldProxyLabel": {
+    "message": "프록시 주소"
+  },
+  "proxyPlaceholder": {
+    "message": "host:port:user:pass"
+  },
+  "proxyInputAria": {
+    "message": "프록시 주소"
+  },
+  "btnSwitch": {
+    "message": "전환"
+  },
+  "btnBulk": {
+    "message": "일괄"
+  },
+  "btnBypass": {
+    "message": "우회"
+  },
+  "toggleMaskShow": {
+    "message": "비밀번호 표시"
+  },
+  "toggleMaskHide": {
+    "message": "비밀번호 숨기기"
+  },
+  "formatHint": {
+    "message": "지원 형식: host:port:user:pass, host:port, user:pass@host:port, http/https/socks5"
+  },
+  "bulkTitle": {
+    "message": "일괄 가져오기"
+  },
+  "bulkPlaceholder": {
+    "message": "한 줄에 하나씩 붙여넣기:\nhost:port:user:pass\nhost:port"
+  },
+  "btnImport": {
+    "message": "가져오기"
+  },
+  "btnCancel": {
+    "message": "취소"
+  },
+  "bulkResultSummary": {
+    "message": "추가 {added}, 업데이트 {updated}, 건너뜀 {skipped}"
+  },
+  "bulkEmptyError": {
+    "message": "프록시를 한 줄 이상 붙여넣으세요"
+  },
+  "bypassTitle": {
+    "message": "우회 목록"
+  },
+  "bypassHint": {
+    "message": "프록시를 거치지 않을 호스트 또는 패턴(한 줄에 하나):"
+  },
+  "btnSave": {
+    "message": "저장"
+  },
+  "btnReset": {
+    "message": "초기화"
+  },
+  "bypassSaved": {
+    "message": "우회 목록이 저장되었습니다"
+  },
+  "exitIpLabel": {
+    "message": "브라우저 출구 IP"
+  },
+  "btnNext": {
+    "message": "다음"
+  },
+  "btnNextTitle": {
+    "message": "저장된 다음 프록시로 전환"
+  },
+  "btnCheck": {
+    "message": "확인"
+  },
+  "btnCheckTitle": {
+    "message": "출구 IP 다시 확인"
+  },
+  "btnDisconnect": {
+    "message": "연결 해제"
+  },
+  "exitIpIdle": {
+    "message": "확인 클릭 또는 프록시 전환"
+  },
+  "exitIpChecking": {
+    "message": "출구 IP 확인 중..."
+  },
+  "exitIpConnected": {
+    "message": "연결됨"
+  },
+  "exitIpUnreachable": {
+    "message": "연결 불가"
+  },
+  "exitIpCheckFailed": {
+    "message": "확인 실패"
+  },
+  "exitIpCheckHint": {
+    "message": "프록시 주소와 네트워크를 확인하세요"
+  },
+  "clickToCopyIp": {
+    "message": "클릭하여 IP 복사"
+  },
+  "copied": {
+    "message": "복사됨!"
+  },
+  "savedListTitle": {
+    "message": "저장된 프록시 ({count})"
+  },
+  "searchPlaceholder": {
+    "message": "라벨, 호스트, 사용자, 지역으로 필터..."
+  },
+  "btnExport": {
+    "message": "내보내기"
+  },
+  "btnExportTitle": {
+    "message": "프록시 목록을 클립보드에 복사"
+  },
+  "btnClear": {
+    "message": "비우기"
+  },
+  "emptyHistory": {
+    "message": "저장된 프록시가 없습니다. 프록시를 전환하거나 일괄 가져오기로 저장하세요."
+  },
+  "emptySearch": {
+    "message": "일치하는 프록시 없음"
+  },
+  "itemSwitchTitle": {
+    "message": "클릭하여 이 프록시로 전환"
+  },
+  "itemPinTitle": {
+    "message": "상단 고정"
+  },
+  "itemUnpinTitle": {
+    "message": "고정 해제"
+  },
+  "itemEditLabelTitle": {
+    "message": "라벨 편집"
+  },
+  "itemLabelPlaceholder": {
+    "message": "라벨 추가 (예: US-Ads)"
+  },
+  "itemDeleteTitle": {
+    "message": "목록에서 제거"
+  },
+  "footerLocalOnly": {
+    "message": "로컬 전용 · 추적 없음"
+  },
+  "footerGithub": {
+    "message": "GitHub"
+  },
+  "footerFeedback": {
+    "message": "피드백"
+  },
+  "badgeTitleOn": {
+    "message": "JadeSwitch Proxy · 켜짐 ({host}:{port})"
+  },
+  "badgeTitleOff": {
+    "message": "JadeSwitch Proxy · 꺼짐 (직접 연결)"
+  },
+  "errTimeout": {
+    "message": "연결 시간이 초과되었습니다. 프록시에 연결할 수 있는지 확인하세요."
+  },
+  "errCheckFailed": {
+    "message": "확인 실패: {reason}"
+  },
+  "errNetworkUnreachable": {
+    "message": "네트워크에 연결할 수 없습니다"
+  },
+  "errAuthFailed": {
+    "message": "프록시 사용자 이름 또는 비밀번호 인증 실패 (407)"
+  },
+  "errUnknownCommand": {
+    "message": "알 수 없는 명령"
+  },
+  "errOperationFailed": {
+    "message": "작업 실패"
+  },
+  "errSwitchFailed": {
+    "message": "프록시 전환 실패"
+  },
+  "errEmptyInput": {
+    "message": "프록시 주소를 입력하세요 (예: 203.0.113.10:8080:user:pass)"
+  },
+  "errInvalidPortFormat": {
+    "message": "포트는 1에서 65535 사이의 숫자여야 합니다"
+  },
+  "errPortOutOfRange": {
+    "message": "포트가 범위를 벗어났습니다 (1–65535)"
+  },
+  "errInvalidHost": {
+    "message": "올바르지 않은 프록시 호스트 형식"
+  },
+  "errInvalidUrl": {
+    "message": "올바르지 않은 프록시 URL 형식"
+  },
+  "errUnsupportedScheme": {
+    "message": "지원되지 않는 프로토콜 \"{scheme}\"입니다. http, https 또는 socks5를 사용하세요."
+  },
+  "errMissingPort": {
+    "message": "포트 번호가 누락되었습니다 (user:pass@host:port 형식 필요)"
+  },
+  "errUnrecognizedFormat": {
+    "message": "인식할 수 없는 형식입니다. host:port:user:pass 또는 host:port를 사용하세요."
+  },
+  "errSocks5AuthUnsupported": {
+    "message": "Chrome은 SOCKS5 프록시의 사용자 이름/비밀번호 인증을 기본적으로 지원하지 않습니다. HTTP/HTTPS를 사용하세요."
+  },
+  "errNoProxiesToRotate": {
+    "message": "전환할 프록시를 하나 이상 추가하세요"
+  }
+}

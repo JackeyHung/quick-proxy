@@ -1,54 +1,186 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>JadeSwitch Proxy</title>
+  <title data-i18n="extName">JadeSwitch Proxy</title>
   <link rel="stylesheet" href="popup.css">
 </head>
 <body>
-  <div class="app">
+  <div id="app" class="app">
     <header class="header">
       <div class="brand">
         <img src="icons/icon32.png" alt="JadeSwitch Proxy" class="logo">
-        <div>
-          <h1>JadeSwitch Proxy</h1>
-          <p class="subtitle">仅切换当前浏览器 IP · 不改系统网络</p>
+        <div class="brand-text">
+          <h1 data-i18n="extName">JadeSwitch Proxy</h1>
+          <p class="subtitle" data-i18n="subtitle">Browser-only IP switch · System untouched</p>
         </div>
       </div>
-      <span id="status-pill" class="pill pill-off">
-        <span class="dot"></span>
-        <span id="status-text">未开启</span>
-      </span>
+      <div class="header-controls">
+        <select
+          id="lang-select"
+          class="lang-select"
+          data-i18n-title="langSelectorTitle"
+          data-i18n-aria="langSelectorTitle"
+          title="Language"
+          aria-label="Language"
+        ></select>
+        <span id="status-pill" class="pill pill-off">
+          <span class="dot"></span>
+          <span id="status-text" data-i18n="statusOff">Direct</span>
+        </span>
+      </div>
     </header>
 
-    <form id="proxy-form" class="input-card" autocomplete="off">
-      <label for="proxy-input" class="field-label">代理地址</label>
-      <div class="input-row">
-        <input
-          id="proxy-input"
-          type="text"
-          spellcheck="false"
-          autocomplete="off"
-          placeholder="IP:端口:用户名:密码"
-          aria-label="代理地址"
-        >
-        <button id="apply-btn" type="submit" class="btn btn-primary">切换</button>
+    <form id="proxy-form" class="card input-card" autocomplete="off">
+      <div class="card-top-row">
+        <label for="proxy-input" class="field-label" data-i18n="fieldProxyLabel">Proxy Address</label>
+        <div class="card-toggles">
+          <button
+            id="toggle-bulk-btn"
+            type="button"
+            class="chip-btn"
+            aria-expanded="false"
+            aria-controls="bulk-drawer"
+          >
+            <svg class="btn-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 4h11M2.5 8h7M2.5 12h5M11.5 9.5v4.5M9.25 11.75h4.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span data-i18n="btnBulk">Bulk</span>
+          </button>
+          <button
+            id="toggle-bypass-btn"
+            type="button"
+            class="chip-btn"
+            aria-expanded="false"
+            aria-controls="bypass-drawer"
+          >
+            <svg class="btn-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 1.8l5 2v3.9c0 3.1-2.1 5.6-5 6.5-2.9-.9-5-3.4-5-6.5V3.8l5-2z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="btnBypass">Bypass</span>
+          </button>
+        </div>
       </div>
-      <p class="hint">支持 <code>IP:端口:用户名:密码</code>、<code>IP:端口</code>、<code>http://user:pass@ip:port</code></p>
+
+      <div class="input-row">
+        <div class="input-wrap">
+          <input
+            id="proxy-input"
+            type="text"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="IP:Port:User:Pass"
+            aria-label="Proxy address"
+            data-i18n-placeholder="proxyPlaceholder"
+            data-i18n-aria="proxyInputAria"
+          >
+          <button
+            id="toggle-mask-btn"
+            type="button"
+            class="input-eye-btn"
+            aria-pressed="true"
+            title="Show password"
+            aria-label="Show password"
+          >
+            <svg id="icon-eye-open" class="btn-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M1.6 8s2.4-4.2 6.4-4.2S14.4 8 14.4 8s-2.4 4.2-6.4 4.2S1.6 8 1.6 8z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+              <circle cx="8" cy="8" r="1.9" stroke="currentColor" stroke-width="1.4"/>
+            </svg>
+            <svg id="icon-eye-closed" class="btn-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true" hidden>
+              <path d="M2.2 2.2l11.6 11.6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M6.4 4.1A6.6 6.6 0 018 3.8c4 0 6.4 4.2 6.4 4.2a11.3 11.3 0 01-2 2.5M4.1 5.6A11 11 0 001.6 8s2.4 4.2 6.4 4.2c.8 0 1.6-.2 2.3-.4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M6.7 6.8a1.9 1.9 0 002.6 2.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+        <button id="apply-btn" type="submit" class="btn btn-primary" data-i18n="btnSwitch">Switch</button>
+      </div>
+
+      <p class="hint" data-i18n="formatHint">Supports IP:Port:User:Pass, IP:Port, http/https/socks5://user:pass@ip:port</p>
       <p id="form-error" class="error-msg" role="alert" hidden></p>
     </form>
 
-    <section class="ip-card" aria-live="polite">
+    <section id="bulk-drawer" class="card drawer" hidden>
+      <div class="drawer-header">
+        <span class="drawer-title" data-i18n="bulkTitle">Bulk Import</span>
+      </div>
+      <textarea
+        id="bulk-input"
+        class="drawer-textarea"
+        rows="4"
+        spellcheck="false"
+        placeholder="One proxy per line (blank lines &amp; # comments ignored)"
+        data-i18n-placeholder="bulkPlaceholder"
+      ></textarea>
+      <div class="drawer-actions">
+        <button id="bulk-import-btn" type="button" class="btn btn-primary btn-sm" data-i18n="btnImport">Import</button>
+        <button id="bulk-cancel-btn" type="button" class="btn btn-ghost btn-sm" data-i18n="btnCancel">Cancel</button>
+      </div>
+      <p id="bulk-status" class="drawer-status" role="status" hidden></p>
+    </section>
+
+    <section id="bypass-drawer" class="card drawer" hidden>
+      <div class="drawer-header">
+        <span class="drawer-title" data-i18n="bypassTitle">Bypass List</span>
+      </div>
+      <p class="drawer-hint" data-i18n="bypassHint">One host or pattern per line (bypassed from proxy).</p>
+      <textarea
+        id="bypass-input"
+        class="drawer-textarea"
+        rows="4"
+        spellcheck="false"
+        placeholder="localhost&#10;127.0.0.1&#10;*.local"
+      ></textarea>
+      <div class="drawer-actions">
+        <button id="bypass-save-btn" type="button" class="btn btn-primary btn-sm" data-i18n="btnSave">Save</button>
+        <button id="bypass-reset-btn" type="button" class="btn btn-secondary btn-sm" data-i18n="btnReset">Reset</button>
+        <button id="bypass-cancel-btn" type="button" class="btn btn-ghost btn-sm" data-i18n="btnCancel">Cancel</button>
+      </div>
+      <p id="bypass-status" class="drawer-status" role="status" hidden></p>
+    </section>
+
+    <section class="card ip-card" aria-live="polite">
       <div class="ip-card-top">
-        <span class="ip-label">当前浏览器出口</span>
+        <span class="ip-label" data-i18n="exitIpLabel">Browser Exit IP</span>
         <div class="ip-actions">
-          <button id="refresh-ip-btn" type="button" class="icon-btn" title="重新检测出口 IP">↻ 检测</button>
-          <button id="disable-btn" type="button" class="btn btn-danger-ghost" hidden>断开恢复</button>
+          <button
+            id="rotate-btn"
+            type="button"
+            class="icon-btn"
+            title="Switch to next saved proxy"
+            data-i18n-title="btnNextTitle"
+            hidden
+          >
+            <svg class="btn-svg" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M2.5 5h8.2l-1.9-1.9M13.5 11H5.3l1.9 1.9" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-i18n="btnNext">Next</span>
+          </button>
+          <button
+            id="refresh-ip-btn"
+            type="button"
+            class="icon-btn"
+            title="Re-check exit IP"
+            data-i18n-title="btnCheckTitle"
+          >
+            <span aria-hidden="true">↻</span>
+            <span data-i18n="btnCheck">Check</span>
+          </button>
+          <button
+            id="disable-btn"
+            type="button"
+            class="btn btn-danger-ghost"
+            data-i18n="btnDisconnect"
+            hidden
+          >Disconnect</button>
         </div>
       </div>
       <div class="ip-main">
-        <span id="exit-ip" class="ip-value">点击检测或切换代理</span>
+        <div class="ip-value-wrap">
+          <button id="exit-ip" type="button" class="ip-value" disabled>Check or switch a proxy</button>
+          <span id="ip-copied-badge" class="copied-badge" hidden>Copied!</span>
+        </div>
         <span id="exit-latency" class="latency" hidden></span>
       </div>
       <div id="exit-meta" class="ip-meta" hidden></div>
@@ -56,15 +188,70 @@
 
     <section class="history-section">
       <div class="history-header">
-        <span class="section-title">代理列表（点击即切换）</span>
-        <button id="clear-history-btn" type="button" class="link-btn" hidden>清空</button>
+        <span id="history-title" class="section-title">Saved Proxies (0)</span>
+        <div class="history-actions">
+          <button
+            id="export-btn"
+            type="button"
+            class="link-btn"
+            title="Copy all saved proxies"
+            data-i18n="btnExport"
+            data-i18n-title="btnExportTitle"
+            hidden
+          >Export</button>
+          <button
+            id="clear-history-btn"
+            type="button"
+            class="link-btn link-btn-danger"
+            data-i18n="btnClear"
+            hidden
+          >Clear</button>
+        </div>
       </div>
+
+      <div id="history-search-wrap" class="search-wrap" hidden>
+        <svg class="search-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="7.2" cy="7.2" r="4.3" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 10.4l3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <input
+          id="history-search"
+          type="search"
+          spellcheck="false"
+          autocomplete="off"
+          placeholder="Search proxies..."
+          data-i18n-placeholder="searchPlaceholder"
+        >
+      </div>
+
       <ul id="history-list" class="history-list"></ul>
-      <p id="history-empty" class="empty-state">暂无记录，粘贴一条代理切换后会自动保存在这里。</p>
+      <p id="history-empty" class="empty-state" data-i18n="emptyHistory">No saved proxies yet. Paste one above to get started.</p>
+      <p id="history-search-empty" class="empty-state" data-i18n="emptySearch" hidden>No matching proxies found.</p>
     </section>
+
+    <footer class="footer">
+      <span class="footer-meta">
+        <span id="footer-version">v1.1.0</span> · <span data-i18n="footerLocalOnly">Local-only · No tracking</span>
+      </span>
+      <nav class="footer-links">
+        <a
+          href="https://github.com/JackeyHung/quick-proxy"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="footerGithub"
+        >GitHub</a>
+        <a
+          href="https://github.com/JackeyHung/quick-proxy/issues"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="footerFeedback"
+        >Feedback</a>
+      </nav>
+    </footer>
   </div>
 
   <script src="proxy-parser.js"></script>
+  <script src="i18n.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

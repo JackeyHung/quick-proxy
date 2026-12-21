@@ -1,0 +1,230 @@
+{
+  "extName": {
+    "message": "JadeSwitch Proxy"
+  },
+  "extDescription": {
+    "message": "Seletor de proxy em uma linha para o navegador. Cole host:port:user:pass para trocar apenas o IP deste navegador sem alterar a rede do sistema."
+  },
+  "subtitle": {
+    "message": "Troca de IP só no navegador · SO intacto"
+  },
+  "statusOn": {
+    "message": "Proxy ON"
+  },
+  "statusOff": {
+    "message": "Direto"
+  },
+  "langAuto": {
+    "message": "Auto"
+  },
+  "langSelectorTitle": {
+    "message": "Idioma da interface"
+  },
+  "fieldProxyLabel": {
+    "message": "Endereço do proxy"
+  },
+  "proxyPlaceholder": {
+    "message": "host:port:user:pass"
+  },
+  "proxyInputAria": {
+    "message": "Endereço do proxy"
+  },
+  "btnSwitch": {
+    "message": "Trocar"
+  },
+  "btnBulk": {
+    "message": "Lote"
+  },
+  "btnBypass": {
+    "message": "Exceções"
+  },
+  "toggleMaskShow": {
+    "message": "Mostrar senha"
+  },
+  "toggleMaskHide": {
+    "message": "Ocultar senha"
+  },
+  "formatHint": {
+    "message": "Suporta host:port:user:pass, host:port, user:pass@host:port, http/https/socks5"
+  },
+  "bulkTitle": {
+    "message": "Importação em lote"
+  },
+  "bulkPlaceholder": {
+    "message": "Cole um proxy por linha:\nhost:port:user:pass\nhost:port"
+  },
+  "btnImport": {
+    "message": "Importar"
+  },
+  "btnCancel": {
+    "message": "Cancelar"
+  },
+  "bulkResultSummary": {
+    "message": "Adicionados {added}, atualizados {updated}, ignorados {skipped}"
+  },
+  "bulkEmptyError": {
+    "message": "Cole pelo menos uma linha de proxy"
+  },
+  "bypassTitle": {
+    "message": "Lista de exceções"
+  },
+  "bypassHint": {
+    "message": "Hosts ou padrões que ignoram o proxy (um por linha):"
+  },
+  "btnSave": {
+    "message": "Salvar"
+  },
+  "btnReset": {
+    "message": "Redefinir"
+  },
+  "bypassSaved": {
+    "message": "Lista de exceções salva"
+  },
+  "exitIpLabel": {
+    "message": "IP de saída do navegador"
+  },
+  "btnNext": {
+    "message": "Próx."
+  },
+  "btnNextTitle": {
+    "message": "Trocar para o próximo proxy salvo"
+  },
+  "btnCheck": {
+    "message": "Testar"
+  },
+  "btnCheckTitle": {
+    "message": "Verificar IP de saída novamente"
+  },
+  "btnDisconnect": {
+    "message": "Desconectar"
+  },
+  "exitIpIdle": {
+    "message": "Clique em Testar ou troque de proxy"
+  },
+  "exitIpChecking": {
+    "message": "Verificando IP de saída..."
+  },
+  "exitIpConnected": {
+    "message": "Conectado"
+  },
+  "exitIpUnreachable": {
+    "message": "Inacessível"
+  },
+  "exitIpCheckFailed": {
+    "message": "Falha ao verificar"
+  },
+  "exitIpCheckHint": {
+    "message": "Verifique o endereço do proxy e a rede"
+  },
+  "clickToCopyIp": {
+    "message": "Clique para copiar o IP"
+  },
+  "copied": {
+    "message": "Copiado!"
+  },
+  "savedListTitle": {
+    "message": "Proxies salvos ({count})"
+  },
+  "searchPlaceholder": {
+    "message": "Filtrar por rótulo, host, usuário ou região..."
+  },
+  "btnExport": {
+    "message": "Exportar"
+  },
+  "btnExportTitle": {
+    "message": "Copiar lista de proxies para a área de transferência"
+  },
+  "btnClear": {
+    "message": "Limpar"
+  },
+  "emptyHistory": {
+    "message": "Nenhum proxy salvo ainda. Troque ou importe proxies em lote para salvá-los aqui."
+  },
+  "emptySearch": {
+    "message": "Nenhum proxy correspondente"
+  },
+  "itemSwitchTitle": {
+    "message": "Clique para trocar para este proxy"
+  },
+  "itemPinTitle": {
+    "message": "Fixar no topo"
+  },
+  "itemUnpinTitle": {
+    "message": "Desafixar"
+  },
+  "itemEditLabelTitle": {
+    "message": "Editar rótulo"
+  },
+  "itemLabelPlaceholder": {
+    "message": "Adicionar rótulo (ex.: US-Ads)"
+  },
+  "itemDeleteTitle": {
+    "message": "Remover da lista"
+  },
+  "footerLocalOnly": {
+    "message": "Apenas local · Sem rastreamento"
+  },
+  "footerGithub": {
+    "message": "GitHub"
+  },
+  "footerFeedback": {
+    "message": "Feedback"
+  },
+  "badgeTitleOn": {
+    "message": "JadeSwitch Proxy · ON ({host}:{port})"
+  },
+  "badgeTitleOff": {
+    "message": "JadeSwitch Proxy · OFF (Direto)"
+  },
+  "errTimeout": {
+    "message": "Tempo limite de conexão esgotado. Verifique se o proxy está acessível."
+  },
+  "errCheckFailed": {
+    "message": "Falha ao verificar: {reason}"
+  },
+  "errNetworkUnreachable": {
+    "message": "Rede inacessível"
+  },
+  "errAuthFailed": {
+    "message": "Falha na autenticação de usuário ou senha do proxy (407)"
+  },
+  "errUnknownCommand": {
+    "message": "Comando desconhecido"
+  },
+  "errOperationFailed": {
+    "message": "Falha na operação"
+  },
+  "errSwitchFailed": {
+    "message": "Falha ao trocar de proxy"
+  },
+  "errEmptyInput": {
+    "message": "Digite um endereço de proxy, ex.: 203.0.113.10:8080:user:pass"
+  },
+  "errInvalidPortFormat": {
+    "message": "A porta deve ser um número entre 1 e 65535"
+  },
+  "errPortOutOfRange": {
+    "message": "Porta fora do intervalo (1–65535)"
+  },
+  "errInvalidHost": {
+    "message": "Formato de host de proxy inválido"
+  },
+  "errInvalidUrl": {
+    "message": "Formato de URL de proxy inválido"
+  },
+  "errUnsupportedScheme": {
+    "message": "Protocolo \"{scheme}\" não suportado. Use http, https ou socks5."
+  },
+  "errMissingPort": {
+    "message": "Número da porta ausente (esperado user:pass@host:port)"
+  },
+  "errUnrecognizedFormat": {
+    "message": "Formato não reconhecido. Use host:port:user:pass ou host:port."
+  },
+  "errSocks5AuthUnsupported": {
+    "message": "O Chrome não oferece suporte nativo à autenticação por usuário e senha para proxies SOCKS5. Use HTTP/HTTPS."
+  },
+  "errNoProxiesToRotate": {
+    "message": "Adicione pelo menos um proxy para alternar"
+  }
+}

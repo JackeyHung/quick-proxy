@@ -1,8 +1,9 @@
 {
   "manifest_version": 3,
   "name": "JadeSwitch Proxy",
-  "version": "1.0.1",
-  "description": "One-line browser proxy switcher. Paste host:port:user:pass to switch your browser IP instantly without changing system network.",
+  "version": "1.1.0",
+  "default_locale": "en",
+  "description": "__MSG_extDescription__",
   "permissions": [
     "proxy",
     "storage",

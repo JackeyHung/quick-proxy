@@ -1,0 +1,230 @@
+{
+  "extName": {
+    "message": "JadeSwitch Proxy"
+  },
+  "extDescription": {
+    "message": "1行でブラウザのIPを切り替え。host:port:user:pass を貼り付けるだけでシステム設定を変えずにブラウザのみプロキシ適用。"
+  },
+  "subtitle": {
+    "message": "ブラウザのみIP切替 · OS設定維持"
+  },
+  "statusOn": {
+    "message": "プロキシON"
+  },
+  "statusOff": {
+    "message": "直接接続"
+  },
+  "langAuto": {
+    "message": "自動"
+  },
+  "langSelectorTitle": {
+    "message": "表示言語"
+  },
+  "fieldProxyLabel": {
+    "message": "プロキシアドレス"
+  },
+  "proxyPlaceholder": {
+    "message": "host:port:user:pass"
+  },
+  "proxyInputAria": {
+    "message": "プロキシアドレス"
+  },
+  "btnSwitch": {
+    "message": "切替"
+  },
+  "btnBulk": {
+    "message": "一括"
+  },
+  "btnBypass": {
+    "message": "除外"
+  },
+  "toggleMaskShow": {
+    "message": "パスワードを表示"
+  },
+  "toggleMaskHide": {
+    "message": "パスワードを非表示"
+  },
+  "formatHint": {
+    "message": "host:port:user:pass、host:port、user:pass@host:port、http/https/socks5 に対応"
+  },
+  "bulkTitle": {
+    "message": "一括インポート"
+  },
+  "bulkPlaceholder": {
+    "message": "1行に1件ずつ貼り付け：\nhost:port:user:pass\nhost:port"
+  },
+  "btnImport": {
+    "message": "インポート"
+  },
+  "btnCancel": {
+    "message": "キャンセル"
+  },
+  "bulkResultSummary": {
+    "message": "追加 {added} 件、更新 {updated} 件、スキップ {skipped} 件"
+  },
+  "bulkEmptyError": {
+    "message": "プロキシを1行以上貼り付けてください"
+  },
+  "bypassTitle": {
+    "message": "除外リスト"
+  },
+  "bypassHint": {
+    "message": "プロキシを経由しないホストまたはパターン（1行に1件）："
+  },
+  "btnSave": {
+    "message": "保存"
+  },
+  "btnReset": {
+    "message": "リセット"
+  },
+  "bypassSaved": {
+    "message": "除外リストを保存しました"
+  },
+  "exitIpLabel": {
+    "message": "ブラウザ出口 IP"
+  },
+  "btnNext": {
+    "message": "次へ"
+  },
+  "btnNextTitle": {
+    "message": "次の保存済みプロキシへ切り替え"
+  },
+  "btnCheck": {
+    "message": "確認"
+  },
+  "btnCheckTitle": {
+    "message": "出口 IP を再確認"
+  },
+  "btnDisconnect": {
+    "message": "切断"
+  },
+  "exitIpIdle": {
+    "message": "確認をクリックするかプロキシを切り替え"
+  },
+  "exitIpChecking": {
+    "message": "出口 IP を確認中..."
+  },
+  "exitIpConnected": {
+    "message": "接続済み"
+  },
+  "exitIpUnreachable": {
+    "message": "接続不可"
+  },
+  "exitIpCheckFailed": {
+    "message": "確認失敗"
+  },
+  "exitIpCheckHint": {
+    "message": "プロキシアドレスと接続を確認してください"
+  },
+  "clickToCopyIp": {
+    "message": "クリックして IP をコピー"
+  },
+  "copied": {
+    "message": "コピーしました！"
+  },
+  "savedListTitle": {
+    "message": "保存済みプロキシ ({count})"
+  },
+  "searchPlaceholder": {
+    "message": "ラベル、ホスト、ユーザー、地域で絞り込み..."
+  },
+  "btnExport": {
+    "message": "出力"
+  },
+  "btnExportTitle": {
+    "message": "プロキシ一覧をクリップボードにコピー"
+  },
+  "btnClear": {
+    "message": "クリア"
+  },
+  "emptyHistory": {
+    "message": "保存済みのプロキシはありません。切り替えまたは一括インポートするとここに保存されます。"
+  },
+  "emptySearch": {
+    "message": "一致するプロキシがありません"
+  },
+  "itemSwitchTitle": {
+    "message": "クリックしてこのプロキシに切り替え"
+  },
+  "itemPinTitle": {
+    "message": "上部に固定"
+  },
+  "itemUnpinTitle": {
+    "message": "固定を解除"
+  },
+  "itemEditLabelTitle": {
+    "message": "ラベルを編集"
+  },
+  "itemLabelPlaceholder": {
+    "message": "ラベルを追加（例: US-Ads）"
+  },
+  "itemDeleteTitle": {
+    "message": "リストから削除"
+  },
+  "footerLocalOnly": {
+    "message": "ローカル専用 · 追跡なし"
+  },
+  "footerGithub": {
+    "message": "GitHub"
+  },
+  "footerFeedback": {
+    "message": "フィードバック"
+  },
+  "badgeTitleOn": {
+    "message": "JadeSwitch Proxy · ON ({host}:{port})"
+  },
+  "badgeTitleOff": {
+    "message": "JadeSwitch Proxy · OFF (直接接続)"
+  },
+  "errTimeout": {
+    "message": "接続がタイムアウトしました。プロキシに接続可能か確認してください。"
+  },
+  "errCheckFailed": {
+    "message": "確認に失敗しました: {reason}"
+  },
+  "errNetworkUnreachable": {
+    "message": "ネットワークに到達できません"
+  },
+  "errAuthFailed": {
+    "message": "プロキシのユーザー名またはパスワード認証に失敗しました (407)"
+  },
+  "errUnknownCommand": {
+    "message": "不明なコマンドです"
+  },
+  "errOperationFailed": {
+    "message": "操作に失敗しました"
+  },
+  "errSwitchFailed": {
+    "message": "プロキシの切り替えに失敗しました"
+  },
+  "errEmptyInput": {
+    "message": "プロキシアドレスを入力してください（例: 203.0.113.10:8080:user:pass）"
+  },
+  "errInvalidPortFormat": {
+    "message": "ポート番号は 1〜65535 の数値で指定してください"
+  },
+  "errPortOutOfRange": {
+    "message": "ポート番号が範囲外です (1–65535)"
+  },
+  "errInvalidHost": {
+    "message": "無効なプロキシホスト形式です"
+  },
+  "errInvalidUrl": {
+    "message": "無効なプロキシ URL 形式です"
+  },
+  "errUnsupportedScheme": {
+    "message": "未対応のプロトコル \"{scheme}\" です。http、https、または socks5 を使用してください。"
+  },
+  "errMissingPort": {
+    "message": "ポート番号がありません（user:pass@host:port の形式で指定してください）"
+  },
+  "errUnrecognizedFormat": {
+    "message": "認識できない形式です。host:port:user:pass または host:port を使用してください。"
+  },
+  "errSocks5AuthUnsupported": {
+    "message": "Chrome は SOCKS5 プロキシのユーザー名/パスワード認証に標準対応していません。HTTP/HTTPS を使用してください。"
+  },
+  "errNoProxiesToRotate": {
+    "message": "ローテーションするにはプロキシを1件以上追加してください"
+  }
+}

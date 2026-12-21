@@ -1,0 +1,230 @@
+{
+  "extName": {
+    "message": "JadeSwitch Proxy"
+  },
+  "extDescription": {
+    "message": "单行浏览器代理切换器。粘贴 host:port:user:pass 即可仅切换当前浏览器 IP，不改动系统网络。"
+  },
+  "subtitle": {
+    "message": "仅切换浏览器 IP · 不改系统网络"
+  },
+  "statusOn": {
+    "message": "代理已开启"
+  },
+  "statusOff": {
+    "message": "直连"
+  },
+  "langAuto": {
+    "message": "自动"
+  },
+  "langSelectorTitle": {
+    "message": "界面语言"
+  },
+  "fieldProxyLabel": {
+    "message": "代理地址"
+  },
+  "proxyPlaceholder": {
+    "message": "host:port:user:pass"
+  },
+  "proxyInputAria": {
+    "message": "代理地址"
+  },
+  "btnSwitch": {
+    "message": "切换"
+  },
+  "btnBulk": {
+    "message": "批量"
+  },
+  "btnBypass": {
+    "message": "绕过"
+  },
+  "toggleMaskShow": {
+    "message": "显示密码"
+  },
+  "toggleMaskHide": {
+    "message": "隐藏密码"
+  },
+  "formatHint": {
+    "message": "支持 host:port:user:pass、host:port、user:pass@host:port 及 http/https/socks5"
+  },
+  "bulkTitle": {
+    "message": "批量导入"
+  },
+  "bulkPlaceholder": {
+    "message": "每行粘贴一条代理：\nhost:port:user:pass\nhost:port"
+  },
+  "btnImport": {
+    "message": "导入"
+  },
+  "btnCancel": {
+    "message": "取消"
+  },
+  "bulkResultSummary": {
+    "message": "新增 {added} 条，更新 {updated} 条，跳过 {skipped} 条"
+  },
+  "bulkEmptyError": {
+    "message": "请至少粘贴一行代理"
+  },
+  "bypassTitle": {
+    "message": "绕过列表"
+  },
+  "bypassHint": {
+    "message": "不使用代理的主机或匹配规则（每行一条）："
+  },
+  "btnSave": {
+    "message": "保存"
+  },
+  "btnReset": {
+    "message": "重置"
+  },
+  "bypassSaved": {
+    "message": "绕过列表已保存"
+  },
+  "exitIpLabel": {
+    "message": "浏览器出口 IP"
+  },
+  "btnNext": {
+    "message": "下一个"
+  },
+  "btnNextTitle": {
+    "message": "切换到下一个已保存的代理"
+  },
+  "btnCheck": {
+    "message": "检测"
+  },
+  "btnCheckTitle": {
+    "message": "重新检测出口 IP"
+  },
+  "btnDisconnect": {
+    "message": "断开"
+  },
+  "exitIpIdle": {
+    "message": "点击检测或切换代理"
+  },
+  "exitIpChecking": {
+    "message": "正在检测出口 IP..."
+  },
+  "exitIpConnected": {
+    "message": "已连接"
+  },
+  "exitIpUnreachable": {
+    "message": "无法连接"
+  },
+  "exitIpCheckFailed": {
+    "message": "检测失败"
+  },
+  "exitIpCheckHint": {
+    "message": "请检查代理地址与网络连接"
+  },
+  "clickToCopyIp": {
+    "message": "点击复制 IP"
+  },
+  "copied": {
+    "message": "已复制！"
+  },
+  "savedListTitle": {
+    "message": "已保存代理 ({count})"
+  },
+  "searchPlaceholder": {
+    "message": "按备注、主机、用户名或地区筛选..."
+  },
+  "btnExport": {
+    "message": "导出"
+  },
+  "btnExportTitle": {
+    "message": "复制代理列表到剪贴板"
+  },
+  "btnClear": {
+    "message": "清空"
+  },
+  "emptyHistory": {
+    "message": "暂无已保存的代理。切换或批量导入代理后将显示在此处。"
+  },
+  "emptySearch": {
+    "message": "没有匹配的代理"
+  },
+  "itemSwitchTitle": {
+    "message": "点击切换到此代理"
+  },
+  "itemPinTitle": {
+    "message": "置顶"
+  },
+  "itemUnpinTitle": {
+    "message": "取消置顶"
+  },
+  "itemEditLabelTitle": {
+    "message": "编辑备注"
+  },
+  "itemLabelPlaceholder": {
+    "message": "添加备注（如 US-Ads）"
+  },
+  "itemDeleteTitle": {
+    "message": "从列表中移除"
+  },
+  "footerLocalOnly": {
+    "message": "仅本地运行 · 无追踪"
+  },
+  "footerGithub": {
+    "message": "GitHub"
+  },
+  "footerFeedback": {
+    "message": "反馈"
+  },
+  "badgeTitleOn": {
+    "message": "JadeSwitch Proxy · 已开启 ({host}:{port})"
+  },
+  "badgeTitleOff": {
+    "message": "JadeSwitch Proxy · 已关闭 (直连)"
+  },
+  "errTimeout": {
+    "message": "连接超时，请确认代理是否可用。"
+  },
+  "errCheckFailed": {
+    "message": "检测失败：{reason}"
+  },
+  "errNetworkUnreachable": {
+    "message": "网络不可达"
+  },
+  "errAuthFailed": {
+    "message": "代理用户名或密码认证失败 (407)"
+  },
+  "errUnknownCommand": {
+    "message": "未知指令"
+  },
+  "errOperationFailed": {
+    "message": "操作失败"
+  },
+  "errSwitchFailed": {
+    "message": "切换代理失败"
+  },
+  "errEmptyInput": {
+    "message": "请输入代理地址，例如 203.0.113.10:8080:user:pass"
+  },
+  "errInvalidPortFormat": {
+    "message": "端口必须是 1 到 65535 之间的数字"
+  },
+  "errPortOutOfRange": {
+    "message": "端口超出范围 (1–65535)"
+  },
+  "errInvalidHost": {
+    "message": "无效的代理主机格式"
+  },
+  "errInvalidUrl": {
+    "message": "无效的代理 URL 格式"
+  },
+  "errUnsupportedScheme": {
+    "message": "不支持的协议 \"{scheme}\"，请使用 http、https 或 socks5。"
+  },
+  "errMissingPort": {
+    "message": "缺少端口号（格式应为 user:pass@host:port）"
+  },
+  "errUnrecognizedFormat": {
+    "message": "无法识别的格式，请使用 host:port:user:pass 或 host:port。"
+  },
+  "errSocks5AuthUnsupported": {
+    "message": "Chrome 原生不支持 SOCKS5 代理的用户名/密码认证，请改用 HTTP/HTTPS。"
+  },
+  "errNoProxiesToRotate": {
+    "message": "请先添加至少一条代理再进行轮换"
+  }
+}

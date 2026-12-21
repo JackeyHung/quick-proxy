@@ -28,6 +28,7 @@ PACKAGE_ALLOWLIST = (
     "manifest.json",
     "background.js",
     "proxy-parser.js",
+    "i18n.js",
     "popup.html",
     "popup.css",
     "popup.js",
@@ -124,11 +125,11 @@ def _render_assets_with_pillow(out_dir: Path, name: str, version: str) -> None:
     )
 
     bullets = [
-        "Paste host:port:user:pass to switch ONLY this browser's exit IP",
-        "Silent HTTP/HTTPS proxy authentication with zero browser login popups",
-        "Leaves OS system proxy and other desktop applications untouched",
-        "Live exit IP, region, ISP, and latency check inside the popup",
-        "100% local storage (chrome.storage.local), open source, zero telemetry",
+        "Paste host:port:user:pass or bulk-import lists to switch browser IP",
+        "Silent HTTP/HTTPS proxy auth + password masking, zero login popups",
+        "Labels, pinning, search, one-click rotate, and custom bypass list",
+        "Live exit IP with country flag, click-to-copy, ISP & latency check",
+        "8 languages built in · 100% local storage · Open source, zero tracking",
     ]
     y = 240
     for bullet in bullets:
@@ -157,8 +158,8 @@ def _render_assets_with_pillow(out_dir: Path, name: str, version: str) -> None:
     pdraw.text((122, 48), name, fill=(255, 255, 255), font=_load_font(28))
     pdraw.text((122, 86), f"Manifest V3 · v{version}", fill=(209, 250, 229), font=_load_font(16))
     pdraw.text((38, 146), "One-Line Browser Proxy Switcher", fill=(255, 255, 255), font=_load_font(20))
-    pdraw.text((38, 182), "host:port:user:pass -> Instant IP switch", fill=(236, 253, 245), font=_load_font(16))
-    pdraw.text((38, 210), "Browser-only isolation · Zero system changes", fill=(209, 250, 229), font=_load_font(15))
+    pdraw.text((38, 182), "host:port:user:pass -> Instant IP", fill=(236, 253, 245), font=_load_font(16))
+    pdraw.text((38, 210), "8 Languages · Local-Only · MV3", fill=(209, 250, 229), font=_load_font(15))
     assert promo.size == (440, 280) and promo.mode == "RGB"
     promo.save(promo_path, format="PNG")
     print(f"[ASSETS] Rendered {shot_path.name} (1280x800 RGB) and {promo_path.name} (440x280 RGB)")
@@ -186,6 +187,24 @@ def ensure_and_verify_assets(out_dir: Path, name: str, version: str, render_asse
         print(f"[ASSETS] Verified {asset_path.name}: {w}x{h} {mode} ({asset_path.stat().st_size} bytes)")
 
 
+def collect_package_files() -> list[str]:
+    """Collect allowlisted core files and sorted _locales/*/messages.json entries."""
+    missing_files = [rel for rel in PACKAGE_ALLOWLIST if not (EXT_DIR / rel).exists()]
+    if missing_files:
+        raise FileNotFoundError(f"Missing allowlisted extension files: {', '.join(missing_files)}")
+
+    locales_dir = EXT_DIR / "_locales"
+    locale_files = (
+        sorted(p.relative_to(EXT_DIR).as_posix() for p in locales_dir.glob("*/messages.json") if p.is_file())
+        if locales_dir.is_dir()
+        else []
+    )
+    if "_locales/en/messages.json" not in locale_files:
+        raise FileNotFoundError("Missing required default locale file: _locales/en/messages.json")
+
+    return [*PACKAGE_ALLOWLIST, *locale_files]
+
+
 def build_package_zip(out_dir: Path, manifest: dict) -> Path:
     name = str(manifest["name"])
     version = str(manifest["version"])
@@ -193,12 +212,10 @@ def build_package_zip(out_dir: Path, manifest: dict) -> Path:
     target_zip = out_dir / zip_name
     tmp_zip = out_dir / f".{zip_name}.tmp"
 
-    missing_files = [rel for rel in PACKAGE_ALLOWLIST if not (EXT_DIR / rel).exists()]
-    if missing_files:
-        raise FileNotFoundError(f"Missing allowlisted extension files: {', '.join(missing_files)}")
+    package_files = collect_package_files()
 
     with zipfile.ZipFile(tmp_zip, "w", compression=zipfile.ZIP_DEFLATED) as zf:
-        for rel in PACKAGE_ALLOWLIST:
+        for rel in package_files:
             zf.write(EXT_DIR / rel, arcname=rel)
 
     # Verify zip integrity & manifest match
@@ -229,7 +246,7 @@ def build_package_zip(out_dir: Path, manifest: dict) -> Path:
 
     print(
         f"[PACKAGE] Built & verified {target_zip} "
-        f"({len(PACKAGE_ALLOWLIST)} files, {target_zip.stat().st_size} bytes)"
+        f"({len(package_files)} files, {target_zip.stat().st_size} bytes)"
     )
     return target_zip
 
