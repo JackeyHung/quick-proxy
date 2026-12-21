@@ -9,6 +9,16 @@
   极简、开源、零依赖的 Chrome / Edge 代理切换扩展（Manifest V3）
 </p>
 
+<p align="center">
+  <a href="https://chromewebstore.google.com/detail/jadeswitch-proxy/iecmecejipdpmblhdbcliffcembdacfo"><strong>Install from Chrome Web Store</strong></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/JackeyHung/quick-proxy/releases"><strong>Download Release ZIP</strong></a>
+  &nbsp;·&nbsp;
+  <a href="PRIVACY.md">Privacy Policy</a>
+  &nbsp;·&nbsp;
+  <a href="LICENSE">MIT License</a>
+</p>
+
 Paste a single `host:port:username:password` line — or bulk-import a list — to switch **only this browser's IP** instantly, with zero OS proxy changes, zero build tools, and zero login popups.
 
 打开插件，粘贴一行 `IP:端口:用户名:密码`（或批量导入多条代理），**立即切换当前浏览器的出口 IP**，不影响电脑系统网络和其他软件。
@@ -38,15 +48,21 @@ Paste a single `host:port:username:password` line — or bulk-import a list — 
 
 ## Installation / 安装方法
 
-No build step required / 无需编译：
+### Option 1: Chrome Web Store (Recommended / 推荐)
 
-1. Download or clone this repository / 下载或克隆本仓库：
+Install directly in Chrome, Edge, Brave, or other Chromium browsers:
+
+👉 **[Install JadeSwitch Proxy on Chrome Web Store](https://chromewebstore.google.com/detail/jadeswitch-proxy/iecmecejipdpmblhdbcliffcembdacfo)**
+
+### Option 2: Load Unpacked from GitHub (Zero Build / 免编译手动加载)
+
+1. Download the latest ZIP from [GitHub Releases](https://github.com/JackeyHung/quick-proxy/releases) (unzip it), or clone this repository / 从 Releases 下载压缩包解压，或克隆本仓库：
    ```bash
    git clone https://github.com/JackeyHung/quick-proxy.git
    ```
 2. Open `chrome://extensions/` (or `edge://extensions/`).
 3. Enable **Developer mode**（开启右上角「开发者模式」）.
-4. Click **Load unpacked**（点击「加载已解压的扩展程序」）and select the `quick-proxy` folder.
+4. Click **Load unpacked**（点击「加载已解压的扩展程序」）and select the `quick-proxy` (or unzipped) folder.
 5. *(Optional)* Open extension **Details** and enable **Allow in Incognito**（「在无痕模式下启用」）if you also want Incognito windows to use the switched IP.
 
 ---
@@ -58,6 +74,7 @@ No build step required / 无需编译：
 | `IP:PORT:USER:PASS` (HTTP) | `203.0.113.10:8080:myuser:mypass` |
 | `IP:PORT` (HTTP, no auth) | `203.0.113.10:8080` |
 | `USER:PASS@IP:PORT` (HTTP) | `myuser:mypass@203.0.113.10:8080` |
+| `IP:PORT@USER:PASS` (HTTP) | `203.0.113.10:8080@myuser:mypass` |
 | Space / Comma / Tab-separated | `203.0.113.10 8080 myuser mypass` |
 | Full URL (`http` / `https`) | `http://myuser:mypass@203.0.113.10:8080` |
 | `socks5` (no auth) | `socks5://203.0.113.10:1080` |
