@@ -4,74 +4,13 @@ set -euo pipefail
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$REPO_ROOT"
 
-echo "[1/5] Validating manifest.json, referenced files, and _locales..."
-node -e '
-const fs = require("node:fs");
-const assert = require("node:assert/strict");
-const manifest = JSON.parse(fs.readFileSync("manifest.json", "utf8"));
-assert.equal(manifest.manifest_version, 3, "manifest_version must be 3");
-assert.ok(typeof manifest.name === "string" && manifest.name.trim().length > 0, "manifest.name required");
-assert.ok(typeof manifest.version === "string" && /^\d+\.\d+\.\d+$/.test(manifest.version), "manifest.version must be semver x.y.z");
-assert.equal(manifest.default_locale, "en", "manifest.default_locale must be en");
-const requiredFiles = [
-  manifest.background && manifest.background.service_worker,
-  manifest.action && manifest.action.default_popup,
-  "i18n.js",
-  ...Object.values(manifest.icons || {}),
-  ...Object.values((manifest.action && manifest.action.default_icon) || {}),
-].filter(Boolean);
-for (const rel of new Set(requiredFiles)) {
-  assert.ok(fs.existsSync(rel), `Missing file referenced by manifest.json: ${rel}`);
-}
-const locales = ["en", "zh_CN", "zh_TW", "ja", "ko", "es", "pt_BR", "ru"];
-const enDict = JSON.parse(fs.readFileSync("_locales/en/messages.json", "utf8"));
-const enKeys = Object.keys(enDict).sort();
-for (const loc of locales) {
-  const dict = JSON.parse(fs.readFileSync(`_locales/${loc}/messages.json`, "utf8"));
-  assert.deepEqual(Object.keys(dict).sort(), enKeys, `Locale ${loc} keys mismatch`);
-  for (const k of enKeys) {
-    assert.ok(dict[k] && typeof dict[k].message === "string" && dict[k].message.trim().length > 0, `Empty message for ${loc}.${k}`);
-  }
-}
-console.log(`OK: ${manifest.name} v${manifest.version} (${requiredFiles.length} refs, ${locales.length} locales x ${enKeys.length} keys verified)`);
-'
-
-echo "[2/5] Checking JavaScript syntax..."
+echo "[1/3] Checking JavaScript syntax..."
 node --check proxy-parser.js i18n.js background.js popup.js
 
-echo "[3/5] Running unit tests..."
+echo "[2/3] Running extension checks and unit tests..."
+node tests/check_extension.js
 node tests/test_proxy_parser.js
 node tests/test_i18n.js
+node tests/test_background.js
 
-echo "[4/5] Checking for stale brand references..."
-node -e '
-const fs = require("node:fs");
-const locales = ["en", "zh_CN", "zh_TW", "ja", "ko", "es", "pt_BR", "ru"];
-const files = [
-  "manifest.json",
-  "README.md",
-  "PRIVACY.md",
-  "background.js",
-  "popup.html",
-  "popup.js",
-  "proxy-parser.js",
-  "i18n.js",
-  ...locales.map((l) => `_locales/${l}/messages.json`),
-];
-const hits = [];
-for (const file of files) {
-  const lines = fs.readFileSync(file, "utf8").split(/\r?\n/);
-  lines.forEach((line, idx) => {
-    if (line.toLowerCase().includes("quickproxy")) {
-      hits.push(`${file}:${idx + 1}`);
-    }
-  });
-}
-if (hits.length > 0) {
-  console.error("Stale brand name found:", hits.join(", "));
-  process.exit(1);
-}
-console.log("OK: no stale brand references found.");
-'
-
-echo "[5/5] All quick-proxy checks passed."
+echo "[3/3] All quick-proxy checks passed."

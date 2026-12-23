@@ -3,7 +3,7 @@
     "message": "JadeSwitch Proxy"
   },
   "extDescription": {
-    "message": "Seletor de proxy em uma linha para o navegador. Cole host:port:user:pass para trocar apenas o IP deste navegador sem alterar a rede do sistema."
+    "message": "Seletor de proxy em uma linha. Cole host:port:user:pass para trocar apenas o IP do navegador sem alterar a rede do sistema."
   },
   "subtitle": {
     "message": "Troca de IP só no navegador · SO intacto"
