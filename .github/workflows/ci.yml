@@ -20,7 +20,17 @@ jobs:
         with:
           python-version: "3.13"
 
-      - name: Run extension manifest, syntax, test, and brand checks
+      - name: Check JavaScript syntax
+        run: node --check proxy-parser.js i18n.js background.js popup.js
+
+      - name: Run extension checks and unit tests
+        run: |
+          node tests/check_extension.js
+          node tests/test_proxy_parser.js
+          node tests/test_i18n.js
+          node tests/test_background.js
+
+      - name: Verify pre-commit hook script
         run: bash .githooks/pre-commit
 
       - name: Verify store kit builder script
