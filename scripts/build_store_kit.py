@@ -251,16 +251,96 @@ def build_package_zip(out_dir: Path, manifest: dict) -> Path:
     return target_zip
 
 
-def check_git_clean(strict: bool = False) -> bool:
-    if not (EXT_DIR / ".git").exists():
+def _clean_git_env() -> dict[str, str]:
+    """Strip inherited GIT_* repo overrides (e.g. when invoked from git hooks)."""
+    return {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+
+
+def check_git_tag_conflict(
+    version: str,
+    strict: bool = False,
+    allow_retag: bool = False,
+    repo_dir: Path | None = None,
+) -> bool:
+    """Block overwriting a store zip when Git tag v<version> already points to a different commit."""
+    target_dir = repo_dir if repo_dir is not None else EXT_DIR
+    if not (target_dir / ".git").exists():
         return True
-    res = subprocess.run(
-        ["git", "-C", str(EXT_DIR), "status", "--porcelain"],
+
+    git_env = _clean_git_env()
+    tag_name = f"v{version}"
+    tag_ref = f"refs/tags/{tag_name}"
+    tag_res = subprocess.run(
+        ["git", "-C", str(target_dir), "rev-parse", "-q", "--verify", tag_ref],
         capture_output=True,
         text=True,
+        env=git_env,
+    )
+    if tag_res.returncode != 0 or not tag_res.stdout.strip():
+        return True
+
+    tag_commit_res = subprocess.run(
+        ["git", "-C", str(target_dir), "rev-parse", "-q", "--verify", f"{tag_ref}^{{commit}}"],
+        capture_output=True,
+        text=True,
+        env=git_env,
+    )
+    head_res = subprocess.run(
+        ["git", "-C", str(target_dir), "rev-parse", "-q", "--verify", "HEAD^{commit}"],
+        capture_output=True,
+        text=True,
+        env=git_env,
+    )
+    if tag_commit_res.returncode != 0 or head_res.returncode != 0:
+        print(
+            f"[WARN] Unable to resolve commits for {tag_ref} vs HEAD in {target_dir}; "
+            "skipping tag conflict check."
+        )
+        return True
+
+    tag_commit = tag_commit_res.stdout.strip()
+    head_commit = head_res.stdout.strip()
+    if tag_commit == head_commit:
+        print(f"[GIT] Tag {tag_name} matches HEAD ({head_commit[:7]}).")
+        return True
+
+    if allow_retag:
+        print(
+            f"[WARN] Git tag {tag_name} already points to {tag_commit[:7]} "
+            f"(HEAD is {head_commit[:7]}), continuing due to --allow-retag."
+        )
+        return True
+
+    if strict:
+        print(
+            f"[ERROR] Git tag {tag_name} already exists at {tag_commit[:7]}, "
+            f"which differs from HEAD ({head_commit[:7]}).\n"
+            f'Bump "version" in manifest.json before packaging a new release, '
+            f"or pass --allow-retag to override.",
+            file=sys.stderr,
+        )
+        return False
+
+    print(
+        f"[WARN] Git tag {tag_name} already points to {tag_commit[:7]} "
+        f"(HEAD is {head_commit[:7]}). Bump manifest.json version before releasing "
+        f"(enforced under --strict-git)."
+    )
+    return True
+
+
+def check_git_clean(strict: bool = False, repo_dir: Path | None = None) -> bool:
+    target_dir = repo_dir if repo_dir is not None else EXT_DIR
+    if not (target_dir / ".git").exists():
+        return True
+    res = subprocess.run(
+        ["git", "-C", str(target_dir), "status", "--porcelain"],
+        capture_output=True,
+        text=True,
+        env=_clean_git_env(),
     )
     if res.returncode != 0:
-        print(f"[WARN] Unable to check git status in {EXT_DIR}: {res.stderr.strip()}")
+        print(f"[WARN] Unable to check git status in {target_dir}: {res.stderr.strip()}")
         return True
     dirty_lines = [ln for ln in res.stdout.splitlines() if ln.strip()]
     if dirty_lines:
@@ -274,7 +354,7 @@ def check_git_clean(strict: bool = False) -> bool:
     return True
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Package & verify Chrome Web Store release kit.")
     parser.add_argument(
         "--out",
@@ -295,14 +375,26 @@ def main() -> int:
     parser.add_argument(
         "--strict-git",
         action="store_true",
-        help="Exit non-zero if quick-proxy has uncommitted Git changes",
+        help="Exit non-zero if quick-proxy has uncommitted Git changes or if Git tag v<version> already points to another commit",
     )
-    args = parser.parse_args()
+    parser.add_argument(
+        "--allow-retag",
+        action="store_true",
+        help="Allow packaging even if Git tag v<version> already exists on a different commit (overrides --strict-git tag guard)",
+    )
+    args = parser.parse_args(argv)
+
+    manifest = load_manifest()
+    if not check_git_tag_conflict(
+        str(manifest["version"]),
+        strict=args.strict_git,
+        allow_retag=args.allow_retag,
+    ):
+        return 1
 
     out_dir = args.out.resolve() if args.out is not None else DEFAULT_OUT_DIR.resolve()
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    manifest = load_manifest()
     ensure_and_verify_assets(
         out_dir,
         name=str(manifest["name"]),
