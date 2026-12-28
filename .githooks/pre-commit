@@ -12,5 +12,6 @@ node tests/check_extension.js
 node tests/test_proxy_parser.js
 node tests/test_i18n.js
 node tests/test_background.js
+PYTHONDONTWRITEBYTECODE=1 python3 -B -m unittest discover -s tests -p "test_*.py" -v
 
 echo "[3/3] All quick-proxy checks passed."

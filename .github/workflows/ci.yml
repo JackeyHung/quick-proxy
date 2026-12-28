@@ -35,5 +35,6 @@ jobs:
 
       - name: Verify store kit builder script
         run: |
-          python3 -m py_compile scripts/build_store_kit.py
+          python3 -m py_compile scripts/build_store_kit.py tests/test_build_store_kit.py
+          python3 -m unittest discover -s tests -p "test_*.py" -v
           python3 scripts/build_store_kit.py --out /tmp/store-kit-ci --skip-assets
